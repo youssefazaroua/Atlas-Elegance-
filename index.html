@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atlas Élégance</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --gold:linear-gradient(90deg,#d4af37,#ffd166);
+      --gold-solid:#d4af37;
+      --pink:#ff79c6;
+      --purple:#8a4fff;
+      --muted:#bdbdbd;
+      --card:#0f0f0f;
+      --glass: rgba(255,255,255,0.04);
+      --accent: rgba(212,175,55,0.12);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.3;
+      padding:28px;
+    }
+
+    /* Container */
+    .site{
+      max-width:1100px;
+      margin:0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 8px 40px rgba(2,2,2,0.6);
+      min-height:80vh;
+    }
+
+    /* Top: logo + actions */
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:22px;
+    }
+    .brand{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .logo{
+      width:86px;
+      height:86px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.6) inset;
+    }
+    .brand h1{
+      font-size:20px;
+      margin:0;
+      letter-spacing:1px;
+      background: var(--gold);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+    }
+    .tagline{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+    .hero-left{
+      padding:20px;
+    }
+    .hero h2{
+      margin:0;
+      font-size:34px;
+      letter-spacing:0.2px;
+      line-height:1.02;
+      background: linear-gradient(90deg,var(--pink),var(--purple));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      color:var(--muted);
+      margin-top:12px;
+      margin-bottom:18px;
+      max-width:70%;
+    }
+
+    /* Product list */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    .product{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:14px;
+      padding:14px;
+      text-align:center;
+      transition:transform .18s ease,box-shadow .18s;
+      cursor:default;
+      min-height:260px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .product:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6);}
+    .imgwrap{
+      border-radius:12px;
+      height:160px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      background: linear-gradient(135deg,var(--purple),var(--pink));
+      position:relative;
+      box-shadow: inset 0 -30px 60px rgba(0,0,0,0.18);
+    }
+    .imgwrap .pretend{
+      width:88%;
+      height:88%;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(255,255,255,0.05));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:600;
+      font-size:15px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      padding:12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .p-title{font-weight:700;margin-top:12px}
+    .p-price{color:var(--gold-solid);font-weight:700;margin-top:6px}
+    .p-actions{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    button{
+      border:0;padding:10px 12px;border-radius:10px;font-weight:600;
+      cursor:pointer;
+    }
+    .btn-add{
+      background: linear-gradient(90deg,var(--gold-solid),#ffdf80);
+      color:#111;
+    }
+    .btn-view{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)
+    }
+
+    /* Right column (cart + CTA) */
+    .aside{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:14px;padding:18px;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+    }
+    .aside .insta{
+      display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;border-radius:10px;
+      background: linear-gradient(90deg,var(--pink),var(--purple));
+      color:#fff;text-decoration:none;font-weight:700;
+    }
+    .cart-mini{
+      background:var(--glass);
+      padding:12px;border-radius:10px;color:var(--muted);
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .cart-items{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto;padding-right:6px}
+    .cart-row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .cart-row small{color:var(--muted);font-size:13px}
+    .checkout{
+      margin-top:auto;
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .checkout .total{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+    .checkout button{padding:12px;border-radius:12px;background:var(--gold-solid);color:#111;font-weight:800}
+
+    /* Modal cart */
+    .cart-modal{
+      position:fixed;right:20px;bottom:20px;width:360px;max-height:70vh;background: #070707;border-radius:14px;padding:16px;
+      box-shadow:0 40px 90px rgba(0,0,0,0.7);display:none;flex-direction:column;gap:12px;
+      border:1px solid rgba(212,175,55,0.12);
+    }
+    .cart-modal.open{display:flex}
+    .cart-modal h3{margin:0}
+
+    /* Footer */
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .products{grid-template-columns: repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      body{padding:14px}
+      .products{grid-template-columns:1fr}
+      .brand h1{font-size:18px}
+      .logo{width:66px;height:66px}
+    }
+
+    /* small sparkle behind logo */
+    .logo::after{
+      content:"";
+      position:absolute;
+      width:140px;height:140px;border-radius:50%;
+      filter:blur(36px);opacity:0.06;z-index:-1;
+      background: radial-gradient(circle at 30% 30%, #ffd166, transparent 30%);
+      transform: translate(-24px,-24px);
+    }
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- SVG logo: golden crown + stylized caftan -->
+          <svg viewBox="0 0 160 160" width="64" height="64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas Elegance logo">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd166"/>
+                <stop offset="1" stop-color="#d4af37"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff79c6"/>
+                <stop offset="1" stop-color="#8a4fff"/>
+              </linearGradient>
+            </defs>
+
+            <!-- crown -->
+            <g transform="translate(16,8) scale(0.9)">
+              <path d="M20 60 C30 20 45 12 60 50 C70 20 86 12 100 50 C114 12 130 20 140 60 L140 94 L20 94 Z" fill="url(#g1)" stroke="#b8860b" stroke-width="2"/>
+              <circle cx="40" cy="44" r="6" fill="#fff9e6" opacity="0.9"/>
+              <circle cx="80" cy="30" r="6" fill="#fff9e6" opacity="0.9"/>
+              <circle cx="120" cy="44" r="6" fill="#fff9e6" opacity="0.9"/>
+            </g>
+
+            <!-- stylized caftan silhouette under crown -->
+            <g transform="translate(18,56) scale(0.85)">
+              <path d="M50 18 C40 22 38 46 40 62 C42 84 58 110 80 110 C102 110 118 84 120 62 C122 46 120 22 110 18 C100 14 90 22 80 22 C70 22 60 14 50 18 Z"
+                    fill="url(#g2)" stroke="#7a2eff" stroke-opacity="0.6" stroke-width="1.8" />
+              <rect x="74" y="40" width="12" height="36" rx="6" fill="rgba(255,255,255,0.06)"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Atlas Élégance</h1>
+          <div class="tagline">Caftans · Jalabas · Haute Elegance</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="openCart" title="Open cart" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px;border-radius:10px">
+          🧾 Panier <span id="count" style="margin-left:8px;color:var(--gold-solid);font-weight:800">0</span>
+        </button>
+        <a class="insta-link" href="https://www.instagram.com/atlas_elegance_1" target="_blank" rel="noopener" title="Instagram">
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;font-weight:700">
+            Instagram
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left">
+        <h2>Elegance that speaks gold.</h2>
+        <p>Exclusive caftans and jalabas curated for modern celebrations. Colors: gold — pink — purple. One-page shop with fast checkout.</p>
+
+        <div class="products" id="products">
+          <!-- product cards injected by JS -->
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Sidebar">
+        <a class="insta" href="https://www.instagram.com/atlas_elegance_1" target="_blank" rel="noopener">
+          Open Instagram · @atlas_elegance_1
+        </a>
+
+        <div class="cart-mini" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">Panier</div><small class="muted">Articles sélectionnés</small>
+          </div>
+          <div class="cart-items" id="cartItems">
+            <div style="color:var(--muted);text-align:center;padding:14px">Le panier est vide</div>
+          </div>
+
+          <div class="checkout">
+            <div class="total"><div>Total</div><div id="totalPrice">0 MAD</div></div>
+            <button id="checkoutBtn">Payer</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;color:var(--muted);font-size:13px;padding-top:6px">
+          Livraison locale au Maroc · Paiement à la livraison disponible
+        </div>
+      </aside>
+    </div>
+
+    <footer>© Atlas Élégance · Tous droits réservés</footer>
+  </div>
+
+  <!-- Floating cart modal -->
+  <div class="cart-modal" id="cartModal" aria-hidden="true">
+    <h3>Votre panier</h3>
+    <div id="cartModalItems" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <strong>Total</strong><strong id="cartModalTotal">0 MAD</strong>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button id="closeCart" style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px">Fermer</button>
+      <button id="buyNow" style="background:var(--gold-solid);padding:10px;border-radius:10px">Payer</button>
+    </div>
+  </div>
+
+  <script>
+    /* Simple product data — change as needed */
+    const PRODUCTS = [
+      { id: 'caftan-01', title: 'Caftan Doré', price: 750, color: 'Gold & Pink', imgLabel: 'Caftan 01' },
+      { id: 'caftan-02', title: 'Jalaba Royale', price: 620, color: 'Purple Accent', imgLabel: 'Jalaba 02' },
+      { id: 'caftan-03', title: 'Ensemble Élégance', price: 980, color: 'Gold Brocade', imgLabel: 'Ensemble 03' }
+    ];
+
+    // Utilities
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => document.querySelectorAll(sel);
+
+    // Render products
+    const productsWrap = $('#products');
+    PRODUCTS.forEach(p=>{
+      const el = document.createElement('div');
+      el.className = 'product';
+      el.innerHTML = `
+        <div>
+          <div class="imgwrap" aria-hidden="true">
+            <div class="pretend">${p.imgLabel}</div>
+          </div>
+          <div class="p-title">${p.title}</div>
+          <div class="p-price">${p.price} MAD</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">${p.color}</div>
+        </div>
+        <div class="p-actions">
+          <button class="btn-add" data-id="${p.id}">Ajouter au panier</button>
+          <button class="btn-view" data-id="${p.id}">Voir</button>
+        </div>
+      `;
+      productsWrap.appendChild(el);
+    });
+
+    // Cart logic using localStorage
+    const CART_KEY = 'atlas_cart_v1';
+    function loadCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch(e){ return {}; } }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateUI(); }
+    function addToCart(id){ const cart = loadCart(); cart[id] = (cart[id]||0)+1; saveCart(cart); }
+    function removeFromCart(id){ const cart = loadCart(); if(cart[id]){ cart[id]--; if(cart[id]<=0) delete cart[id]; saveCart(cart);} }
+    function clearCart(){ localStorage.removeItem(CART_KEY); updateUI(); }
+
+    // UI updates
+    function updateUI(){
+      const cart = loadCart();
+      const itemsWrap = $('#cartItems');
+      const modalItems = $('#cartModalItems');
+      itemsWrap.innerHTML = '';
+      modalItems.innerHTML = '';
+      let total = 0, count = 0;
+      if(Object.keys(cart).length===0){
+        itemsWrap.innerHTML = '<div style="color:var(--muted);text-align:center;padding:14px">Le panier est vide</div>';
+      } else {
+        for(const [id, qty] of Object.entries(cart)){
+          const prod = PRODUCTS.find(p=>p.id===id);
+          if(!prod) continue;
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `<div style="display:flex;flex-direction:column"><strong>${prod.title}</strong><small>${qty} × ${prod.price} MAD</small></div><div style="display:flex;gap:8px;align-items:center"><button data-remove="${id}" title="Retirer" style="background:transparent;border:0;color:var(--muted);font-weight:700">−</button><button data-add="${id}" title="Ajouter" style="background:transparent;border:0;color:var(--gold-solid);font-weight:800">+</button></div>`;
+          itemsWrap.appendChild(row);
+
+          // modal row
+          const mrow = document.createElement('div');
+          mrow.style.display='flex';mrow.style.justifyContent='space-between';
+          mrow.innerHTML = `<div>${prod.title} × ${qty}</div><div>${prod.price*qty} MAD</div>`;
+          modalItems.appendChild(mrow);
+
+          total += prod.price * qty;
+          count += qty;
+        }
+      }
+      $('#count').textContent = count;
+      $('#totalPrice').textContent = total + ' MAD';
+      $('#cartModalTotal').textContent = total + ' MAD';
+
+      // attach handlers for + and -
+      $$('#cartItems [data-remove]').forEach(btn=>btn.onclick = ()=>{ removeFromCart(btn.getAttribute('data-remove')); });
+      $$('#cartItems [data-add]').forEach(btn=>btn.onclick = ()=>{ addToCart(btn.getAttribute('data-add')); });
+    }
+
+    // add to cart buttons
+    $$('.btn-add').forEach(b => b.addEventListener('click', ()=> addToCart(b.dataset.id)));
+    $$('.btn-view').forEach(b => b.addEventListener('click', ()=>{
+      const id = b.dataset.id;
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      // quick view modal (browser alert simple)
+      alert(p.title + "\\nPrix: " + p.price + " MAD\\n" + p.color);
+    }));
+
+    // Cart modal open/close
+    const cartModal = $('#cartModal');
+    $('#openCart').addEventListener('click', ()=>{ cartModal.classList.toggle('open'); cartModal.setAttribute('aria-hidden', !cartModal.classList.contains('open')); });
+    $('#closeCart').addEventListener('click', ()=>{ cartModal.classList.remove('open'); cartModal.setAttribute('aria-hidden','true'); });
+
+    // Checkout simulation
+    $('#checkoutBtn').addEventListener('click', ()=> { proceedCheckout(); });
+    $('#buyNow').addEventListener('click', ()=> { proceedCheckout(); });
+
+    function proceedCheckout(){
+      const cart = loadCart();
+      if(Object.keys(cart).length===0){ alert('Le panier est vide'); return; }
+      // Simple checkout flow: collect minimal contact via prompt (user may change to proper form later)
+      const name = prompt('Nom complet pour la commande:');
+      if(!name) { alert('Checkout annulé'); return; }
+      const phone = prompt('Téléphone (WhatsApp si possible):');
+      if(!phone){ alert('Checkout annulé'); return; }
+
+      // create order summary
+      let summary = 'Commande pour ' + name + '\\nTel: ' + phone + '\\n\\nArticles:\\n';
+      let total = 0;
+      for(const [id,qty] of Object.entries(cart)){
+        const p = PRODUCTS.find(x=>x.id===id);
+        if(!p) continue;
+        summary += `- ${p.title} x${qty} = ${p.price*qty} MAD\\n`;
+        total += p.price*qty;
+      }
+      summary += '\\nTotal: ' + total + ' MAD\\n\\nMerci! Nous vous contacterons via Instagram/WhatsApp.';
+      // show summary and simulate order (in real site you'd send to server)
+      alert(summary);
+      clearCart();
+      cartModal.classList.remove('open');
+    }
+
+    // initial render
+    updateUI();
+
+    // quick onboarding: if first visit, show tiny tip
+    if(!localStorage.getItem('atlas_seen_tip')){
+      setTimeout(()=>{ alert('Tip: click "Ajouter au panier" to add items, then "Panier" to review and payer.'); localStorage.setItem('atlas_seen_tip','1'); }, 700);
+    }
+  </script>
+</body>
+</html>
